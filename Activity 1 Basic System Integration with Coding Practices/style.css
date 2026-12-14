@@ -1,0 +1,257 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --color-ink: #1b2a41;
+  --color-muted: #5b6678;
+  --color-page: #eef2f7;
+  --color-surface: #ffffff;
+  --color-line: #d3dbe6;
+  --color-accent: #1f5fbf;
+  --color-accent-dark: #174a96;
+  --color-error: #b3261e;
+  --color-enrolled-bg: #dff3e4;
+  --color-enrolled-text: #1b6b34;
+  --color-pending-bg: #fdf0cf;
+  --color-pending-text: #8a5a00;
+  --radius: 8px;
+  --font-body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem 3rem;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+/* ---------- Page layout ---------- */
+.page-header {
+  max-width: 1040px;
+  margin: 0 auto 1.5rem;
+}
+
+.page-header h1 {
+  font-size: 1.75rem;
+}
+
+.page-header p {
+  margin: 0.4rem 0 0;
+  color: var(--color-muted);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+@media (min-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.panel {
+  padding: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.panel h2 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+/* ---------- Form ---------- */
+fieldset {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem 0.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+legend {
+  padding: 0 0.5rem;
+  font-weight: 600;
+}
+
+.field {
+  margin-bottom: 0.9rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.error-message {
+  display: block;
+  min-height: 1.1rem;
+  margin-top: 0.2rem;
+  color: var(--color-error);
+  font-size: 0.82rem;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.button {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-page);
+}
+
+.button-primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.button-primary:hover {
+  background: var(--color-accent-dark);
+}
+
+.form-message {
+  min-height: 1.4rem;
+  margin: 0.9rem 0 0;
+  color: var(--color-enrolled-text);
+  font-weight: 600;
+}
+
+.form-message.is-error {
+  color: var(--color-error);
+}
+
+/* ---------- Records ---------- */
+.empty-message {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.empty-message.is-hidden {
+  display: none;
+}
+
+.record-card {
+  margin-bottom: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-line);
+  border-left: 5px solid var(--color-accent);
+  border-radius: var(--radius);
+}
+
+.record-card:last-child {
+  margin-bottom: 0;
+}
+
+.record-card h3 {
+  margin-bottom: 0.9rem;
+  font-size: 1.15rem;
+}
+
+.record-card h4 {
+  margin: 1.1rem 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.detail-list {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  margin: 0;
+}
+
+.detail-list dt {
+  color: var(--color-muted);
+}
+
+.detail-list dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.enrollment-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.enrollment-table th,
+.enrollment-table td {
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+}
+
+.enrollment-table th {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-enrolled {
+  background: var(--color-enrolled-bg);
+  color: var(--color-enrolled-text);
+}
+
+.status-pending {
+  background: var(--color-pending-bg);
+  color: var(--color-pending-text);
+}

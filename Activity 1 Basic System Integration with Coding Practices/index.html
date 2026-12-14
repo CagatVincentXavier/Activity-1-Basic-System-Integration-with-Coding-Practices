@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Information and Enrollment System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="page-header">
+  <h1>Student Information and Enrollment System</h1>
+  <p>Enter a student's details and subject. Both appear together in the record below.</p>
+  </header>
+
+  <main class="layout">
+
+  <section class="panel" aria-labelledby="form-title">
+<h2 id="form-title">Enter student details</h2>
+
+<form id="enrollment-form" novalidate>
+  <fieldset>
+  <legend>Student information</legend>
+
+<div class="field">
+  <label for="studentId">Student ID</label>
+  <input type="text" id="studentId" name="studentId" placeholder="2026-001" autocomplete="off">
+  <span class="error-message" id="studentId-error" role="alert"></span>
+</div>
+
+<div class="field">
+  <label for="fullName">Full name</label>
+  <input type="text" id="fullName" name="fullName" placeholder="Juan Dela Cruz" autocomplete="off">
+  <span class="error-message" id="fullName-error" role="alert"></span>
+</div>
+
+<div class="field">
+  <label for="course">Course</label>
+  <select id="course" name="course">
+  <option value="">Select a course</option>
+  <option value="BS Information Technology">BS Information Technology</option>
+  <option value="BS Computer Science">BS Computer Science</option>
+  <option value="BS Information Systems">BS Information Systems</option>
+  </select>
+  <span class="error-message" id="course-error" role="alert"></span>
+</div>
+
+<div class="field">
+  <label for="yearLevel">Year level</label>
+  <select id="yearLevel" name="yearLevel">
+  <option value="">Select a year level</option>
+  <option value="First Year">First Year</option>
+  <option value="Second Year">Second Year</option>
+  <option value="Third Year">Third Year</option>
+  <option value="Fourth Year">Fourth Year</option>
+  </select>
+  <span class="error-message" id="yearLevel-error" role="alert"></span>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>Enrollment information</legend>
+
+<div class="field">
+  <label for="subjectName">Subject name</label>
+  <input type="text" id="subjectName" name="subjectName" placeholder="Introduction to Computing" autocomplete="off">
+  <span class="error-message" id="subjectName-error" role="alert"></span>
+</div>
+
+<div class="field">
+  <label for="enrollmentStatus">Enrollment status</label>
+  <select id="enrollmentStatus" name="enrollmentStatus">
+  <option value="">Select a status</option>
+  <option value="Enrolled">Enrolled</option>
+  <option value="Pending">Pending</option>
+  </select>
+  <span class="error-message" id="enrollmentStatus-error" role="alert"></span>
+</div>
+
+</fieldset>
+
+<div class="button-row">
+  <button type="submit" class="button button-primary">Save record</button>
+  <button type="reset" class="button">Clear form</button>
+  <button type="button" class="button" id="sample-button">Fill sample data</button>
+</div>
+
+<p class="form-message" id="form-message" role="status"></p>
+</form>
+  </section>
+
+    
+<section class="panel" aria-labelledby="records-title">
+  <h2 id="records-title">Student records</h2>
+  <p class="empty-message" id="empty-message">No records yet. Save a student to see their information and enrollment here.</p>
+  <div id="records-list"></div>
+</section>
+  </main>
+  
+<script src="script.js"></script>
+</body>
+</html>
